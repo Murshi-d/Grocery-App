@@ -92,6 +92,7 @@ class _LayoutPageState extends State<LayoutPage> {
             _screens[_selectedIndex],
             if (_selectedIndex != 3) // Hide bottom navigation when index is 3
               GBottomNavigationBar(
+                elevation: 30,
                 currentIndex: _selectedIndex,
                 backgroundColor: Colors.white,
                 selectedColor: Color(0xFFDDF3DD),

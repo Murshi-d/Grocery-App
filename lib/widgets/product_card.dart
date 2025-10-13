@@ -89,7 +89,7 @@ class _AvocadoCardState extends State<ProductCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 110,
+      width: 120,
       height: 245,
       margin: EdgeInsets.only(right: 10),
       decoration: BoxDecoration(
@@ -118,25 +118,32 @@ class _AvocadoCardState extends State<ProductCard> {
                 MaterialPageRoute(
                   builder:
                       (context) => ProductDetailsPage(
-                    imageUrl: widget.imageUrl,
-                    name: widget.name,
-                    price: widget.price.toStringAsFixed(2),
-                    kg: widget.weight,
-                  ),
+                        imageUrl: widget.imageUrl,
+                        name: widget.name,
+                        price: widget.price.toStringAsFixed(2),
+                        kg: widget.weight,
+                      ),
                 ), // Replace with your page
               );
             },
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10.0,
                     vertical: 10,
                   ),
-                  child: Image(image:widget.imageUrl.startsWith('http') || widget.imageUrl.startsWith('https')
-                      ? NetworkImage(widget.imageUrl,)
-                      : AssetImage(widget.imageUrl,),height: 60,),
+                  child: Image(
+                    image:
+                        widget.imageUrl.startsWith('http') ||
+                                widget.imageUrl.startsWith('https')
+                            ? NetworkImage(widget.imageUrl)
+                            : AssetImage(widget.imageUrl),
+                    height: 60,
+                  ),
                 ),
                 SizedBox(height: 5),
                 Padding(
@@ -193,10 +200,7 @@ class _AvocadoCardState extends State<ProductCard> {
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(18), // Curve at the top
                   topRight: Radius.circular(18), // Curve at the top
-                  bottomLeft: Radius.elliptical(
-                    120,
-                    30,
-                  ), // Negative for bottom
+                  bottomLeft: Radius.elliptical(120, 30), // Negative for bottom
                   bottomRight: Radius.elliptical(
                     120,
                     30,
@@ -218,7 +222,11 @@ class _AvocadoCardState extends State<ProductCard> {
                           isContainerGrey = true; // Change the container color
                         });
                       },
-                      child: Icon(Icons.add_rounded, color: Color(0xFF083534), size: 25,),
+                      child: Icon(
+                        Icons.add_rounded,
+                        color: Color(0xFF083534),
+                        size: 25,
+                      ),
                     ),
                   // Show Quantity Controls After Clicking Plus
                   if (isQuantityVisible)
@@ -230,7 +238,8 @@ class _AvocadoCardState extends State<ProductCard> {
                         GestureDetector(
                           onTap: () {
                             setState(() {
-                              if (quantity > 1) {quantity--;
+                              if (quantity > 1) {
+                                quantity--;
                               } else {
                                 isPlusButtonClicked = false;
                                 isQuantityVisible = false;
